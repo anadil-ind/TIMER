@@ -1,0 +1,99 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Countdown Timer App</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 16px;
+      width: 100px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background-color: #ff5722;
+      color: white;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #e64a19;
+    }
+
+    #display {
+      margin-top: 20px;
+      font-size: 24px;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⏱️ Countdown Timer</h1>
+    <label for="timeInput">Enter time (seconds):</label><br>
+    <input type="number" id="timeInput" min="1" /><br>
+    <button onclick="startCountdown()">Start</button>
+    <div id="display">Time left: --</div>
+  </div>
+
+  <script>
+    let countdown;
+    function startCountdown() {
+      clearInterval(countdown);
+      let time = parseInt(document.getElementById("timeInput").value);
+      const display = document.getElementById("display");
+
+      if (isNaN(time) || time <= 0) {
+        display.textContent = "⛔ Please enter a valid time!";
+        return;
+      }
+
+      display.textContent = `Time left: ${time}s`;
+
+      countdown = setInterval(() => {
+        time--;
+        if (time <= 0) {
+          clearInterval(countdown);
+          display.textContent = "✅ Time's up!";
+        } else {
+          display.textContent = `Time left: ${time}s`;
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
